@@ -27,9 +27,10 @@ jobs:
       - name: 4. Aja yksikkötestit (Vitest)
         run: npx vitest run
 
+
       - name: 5. Aja E2E-testit (Cypress)
         run: |
-          python3 -m http.server 5500 --directory public &
+          python3 -m http.server 5500 &
           SERVER_PID=$!
           sleep 2
           npx cypress run
