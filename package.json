@@ -19,7 +19,9 @@
   },
   "devDependencies": {
     "cross-env": "^7.0.3",
+    "cypress": "^16.5.0",
     "jsdom": "^25.0.1",
+    "serve": "^14.2.8",
     "vitest": "^5.1.2"
   }
 }
