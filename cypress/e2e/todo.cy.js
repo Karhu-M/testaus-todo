@@ -1,4 +1,4 @@
-
+// cypress testit
 const BASE_URL = 'http://localhost:5500/public/index.html';
 
 beforeEach(() => {
@@ -215,7 +215,7 @@ describe('Saavutettavuus: lomakkeen kentät ja painikkeet', () => {
     });
   });
 
-  
+
     describe('lomakkeen toimintopainikkeiden saavutettavuus', () => {
      it('varmistaa, että tallennus- ja nollauspainikkeet ovat näkyvissä ja käytettävissä', () => {
         cy.get('#save-btn')
