@@ -1,3 +1,4 @@
+   
 name: ToDo-sovelluksen testiautomaatio
 
 on:
@@ -17,18 +18,18 @@ jobs:
       - name: 2. Asenna Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: 'npm'
 
       - name: 3. Asenna riippuvuudet
         run: npm ci
 
       - name: 4. Aja yksikkötestit (Vitest)
-        run: npx vitest run ./public/app.test.js
+        run: npx vitest run
 
       - name: 5. Aja E2E-testit (Cypress)
         uses: cypress-io/github-action@v6
         with:
-          start: npx serve -l 5500 ./cypress
+          install: false
+          start: npx serve -l 5500 public
           wait-on: 'http://localhost:5500'
-      
