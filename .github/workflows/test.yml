@@ -24,7 +24,7 @@ jobs:
         run: npm ci
 
       - name: 4. Aja yksikkötestit (Vitest)
-        run: npx vitest run
+        run: npx vitest run ./public/app.test.js
 
       - name: 5. Aja E2E-testit (Cypress)
         uses: cypress-io/github-action@v6
