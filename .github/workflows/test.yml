@@ -1,0 +1,33 @@
+name: ToDo-sovelluksen testiautomaatio
+
+on:
+  push:
+    branches:
+      - testit
+
+jobs:
+  run-tests:
+    name: Vitest- ja Cypress-testit
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 1. Hae koodi repositoriosta
+        uses: actions/checkout@v4
+
+      - name: 2. Asenna Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: 3. Asenna riippuvuudet
+        run: npm ci
+
+      - name: 4. Aja yksikkötestit (Vitest)
+        run: npx vitest run
+
+      - name: 5. Aja E2E-testit (Cypress)
+        uses: cypress-io/github-action@v6
+        with:
+          start: npx serve -l 5500 .
+          wait-on: 'http://localhost:5500'
