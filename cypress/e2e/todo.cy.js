@@ -1,3 +1,4 @@
+
 const BASE_URL = 'http://localhost:5500/public/index.html';
 
 beforeEach(() => {
@@ -7,6 +8,7 @@ beforeEach(() => {
 
 describe('Tehtävän CRUD-elinkaari', () => {
   it('luo, lukee, muokkaa ja poistaa tehtävän yhtenä käyttäjäpolkuna', () => {
+    
     // 1. CREATE: Luodaan uusi tehtävä kaikilla kentillä
     cy.get('#topic').type('Projektin julkaisu');
     cy.get('#priority').select('high');
@@ -43,7 +45,6 @@ describe('Tehtävän CRUD-elinkaari', () => {
 });
 
 
-
 describe ('Tehtävän luonti pelkillä pakollisilla tiedoilla', () => {
   it('luo tehtävän pelkällä otsikolla ja käyttää muille kentille oletusarvoja', () => {
     cy.clearLocalStorage();
@@ -62,7 +63,6 @@ describe ('Tehtävän luonti pelkillä pakollisilla tiedoilla', () => {
     });
   });
 });
-
 
 
 describe('tehtävien pyvyvyys sivun uudelleenlatauksen yli', () => {
@@ -193,7 +193,6 @@ describe('Suorituskyky ja kuormitustestaus', () => {
 });
 
 
-
 describe('Saavutettavuus: lomakkeen kentät ja painikkeet', () => {
   beforeEach(() => {
     cy.clearLocalStorage();
@@ -216,6 +215,7 @@ describe('Saavutettavuus: lomakkeen kentät ja painikkeet', () => {
     });
   });
 
+  
     describe('lomakkeen toimintopainikkeiden saavutettavuus', () => {
      it('varmistaa, että tallennus- ja nollauspainikkeet ovat näkyvissä ja käytettävissä', () => {
         cy.get('#save-btn')
