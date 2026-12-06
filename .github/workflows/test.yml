@@ -28,8 +28,11 @@ jobs:
         run: npx vitest run
 
       - name: 5. Aja E2E-testit (Cypress)
-        uses: cypress-io/github-action@v6
-        with:
-          install: false
-          start: python3 -m http.server 5500 --directory public
-          wait-on: 'http://127.0.0.1:5500'
+        run: |
+          python3 -m http.server 5500 --directory public &
+          SERVER_PID=$!
+          sleep 2
+          npx cypress run
+          EXIT_CODE=$?
+          kill $SERVER_PID || true
+          exit $EXIT_CODE
