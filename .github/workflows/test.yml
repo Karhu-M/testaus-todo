@@ -29,6 +29,6 @@ jobs:
       - name: 5. Aja E2E-testit (Cypress)
         uses: cypress-io/github-action@v6
         with:
-          start: npx serve -l 5500 ALIKANSION-NIMI
+          start: npx serve -l 5500 ./cypress
           wait-on: 'http://localhost:5500'
       
