@@ -49,17 +49,24 @@ const emptyState = /** @type {HTMLElement} */ (
 
 // State
 let tasks = loadTasks();
+let currentPriorityFilter = 'all';
 
 // Render
 function render() {
   list.innerHTML = '';
-  if (!tasks.length) {
+
+  const visibleTasks =
+    currentPriorityFilter === 'all'
+      ? tasks
+      : tasks.filter((t) => t.priority === currentPriorityFilter);
+
+  if (!visibleTasks.length) {
     emptyState.style.display = 'block';
     return;
   }
   emptyState.style.display = 'none';
 
-  sortTasks(tasks).forEach((t) => {
+  sortTasks(visibleTasks).forEach((t) => {
     const li = document.createElement('li');
     li.className = 'task' + (t.completed ? ' done' : '');
     li.dataset.id = t.id;
@@ -165,6 +172,24 @@ list.addEventListener('click', (e) => {
     saveTasks(tasks);
     render();
   }
+});
+
+function setPriorityFilter(priority) {
+  currentPriorityFilter = priority;
+
+  document.querySelectorAll('.filter-btn').forEach((btn) => {
+    const isSelected = btn.dataset.filter === priority;
+    btn.classList.toggle('active', isSelected);
+    btn.setAttribute('aria-pressed', String(isSelected));
+  });
+
+  render();
+}
+
+document.querySelectorAll('.filter-btn').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    setPriorityFilter(btn.dataset.filter);
+  });
 });
 
 // Initial paint

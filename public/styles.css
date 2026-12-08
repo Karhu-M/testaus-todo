@@ -117,7 +117,7 @@ button:disabled {
   justify-content: space-between;
   margin-bottom: 4px;
 }
-.legend {
+/* .legend {
   display: flex;
   gap: 6px;
   align-items: center;
@@ -137,6 +137,34 @@ button:disabled {
 }
 .pill.high {
   color: #c3425b;
+} */
+
+.filters {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  padding: 0.4rem 0.9rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background-color: #f8fafc;
+  color: #1e293b;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.15s ease;
+}
+
+.filter-btn:hover {
+  background-color: #e2e8f0;
+}
+
+.filter-btn.active {
+  background-color: #2563eb;
+  color: #ffffff;
+  border-color: #2563eb;
 }
 
 .task-list {
