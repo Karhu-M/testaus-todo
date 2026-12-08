@@ -20,7 +20,6 @@ describe ('Tehtävien lajittelu prioriteetin mukaan', () => {
   }); 
 });
 
-
 it('suodattaa listan valitun prioriteetin mukaan ja palauttaa kaikki All-napilla', () => {
   // Alkutilanteessa kaikki 3 tehtävää näkyvät
   cy.get('#task-list').should('contain', 'Tehtävä 1');
@@ -36,32 +35,28 @@ it('suodattaa listan valitun prioriteetin mukaan ja palauttaa kaikki All-napilla
   // 2. Suodata: Medium 
   cy.get('[data-filter="medium"]').click().should('have.class', 'active');
   cy.get('[data-filter="high"]').should('not.have.class', 'active');
-  cy.get('#task-list').should('contain', 'Viikkopalaverin muistio');
-  cy.get('#task-list').should('not.contain', 'Kriittinen bugikorjaus');
-  cy.get('#task-list').should('not.contain', 'Dokumentaation siistiminen');
+  cy.get('#task-list').should('contain', 'Tehtävä 2');
+  cy.get('#task-list').should('not.contain', 'Tehtävä 1');
+  cy.get('#task-list').should('not.contain', 'Tehtävä 3');
 
   // 3. Suodata: Low
   cy.get('[data-filter="low"]').click().should('have.class', 'active');
-  cy.get('#task-list').should('contain', 'Dokumentaation siistiminen');
-  cy.get('#task-list').should('not.contain', 'Kriittinen bugikorjaus');
-  cy.get('#task-list').should('not.contain', 'Viikkopalaverin muistio');
+  cy.get('#task-list').should('contain', 'Tehtävä 3');
+  cy.get('#task-list').should('not.contain', 'Tehtävä 1');
+  cy.get('#task-list').should('not.contain', 'Tehtävä 2');
 
 
   // 4. Poista suodatus: All palauttaa kaikki tehtävät näkyviin
   cy.get('[data-filter="all"]').click().should('have.class', 'active');
-  cy.get('#task-list').should('contain', 'Kriittinen bugikorjaus');
-  cy.get('#task-list').should('contain', 'Viikkopalaverin muistio');
-  cy.get('#task-list').should('contain', 'Dokumentaation siistiminen');
+  cy.get('#task-list').should('contain', 'Tehtävä 1');
+  cy.get('#task-list').should('contain', 'Tehtävä 2');
+  cy.get('#task-list').should('contain', 'Tehtävä 3');
 });
 
-  
-
-
   it('näyttää empty-state-viestin jos valitulle prioriteetille ei ole tehtäviä', () => {
-    // Hyväksytään window.confirm automaattisesti poiston yhteydessä
     cy.on('window:confirm', () => true);
 
-    cy.contains('.task', 'Dokumentaation siistiminen')
+    cy.contains('.task', 'Tehtävä 3')
       .find('[data-action="delete"]')
       .click();
 
@@ -71,6 +66,6 @@ it('suodattaa listan valitun prioriteetin mukaan ja palauttaa kaikki All-napilla
     // All-painike palauttaa jäljellä olevat tehtävät ja piilottaa empty-staten
     cy.get('[data-filter="all"]').click();
     cy.get('#empty-state').should('not.be.visible');
-    cy.get('#task-list').should('contain', 'Kriittinen bugikorjaus');
-    cy.get('#task-list').should('contain', 'Viikkopalaverin muistio');
+    cy.get('#task-list').should('contain', 'Tehtävä 1');
+    cy.get('#task-list').should('contain', 'Tehtävä 2');
   });
