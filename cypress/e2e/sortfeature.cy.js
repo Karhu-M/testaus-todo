@@ -18,7 +18,7 @@ describe ('Tehtävien lajittelu prioriteetin mukaan', () => {
       cy.get('#task-form').submit();
     });
   }); 
-});
+
 
 it('suodattaa listan valitun prioriteetin mukaan ja palauttaa kaikki All-napilla', () => {
   // Alkutilanteessa kaikki 3 tehtävää näkyvät
@@ -69,3 +69,4 @@ it('suodattaa listan valitun prioriteetin mukaan ja palauttaa kaikki All-napilla
     cy.get('#task-list').should('contain', 'Tehtävä 1');
     cy.get('#task-list').should('contain', 'Tehtävä 2');
   });
+});
