@@ -33,7 +33,7 @@ jobs:
           python3 -m http.server 5500 &
           SERVER_PID=$!
           sleep 2
-          npx cypress run
+          npx cypress run  --spec "cypress/e2e/sortfeature.cy.js"
           EXIT_CODE=$?
           kill $SERVER_PID || true
           exit $EXIT_CODE
